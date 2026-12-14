@@ -1,5 +1,5 @@
 export type ContentType = 'tutorial' | 'atividade' | 'material';
-export type MaterialResourceType = 'slides' | 'site' | 'pdf' | 'livro' | 'repositorio';
+export type MaterialResourceType = 'slides' | 'guia' | 'site' | 'pdf' | 'livro' | 'repositorio';
 
 export interface ContentEntry {
   slug: string;
@@ -44,6 +44,7 @@ export const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
 };
 
 export const RESOURCE_TYPE_LABELS: Record<MaterialResourceType, string> = {
+  guia: 'Guia de estudo',
   slides: 'Slides',
   site: 'Sites de referência',
   pdf: 'PDFs',

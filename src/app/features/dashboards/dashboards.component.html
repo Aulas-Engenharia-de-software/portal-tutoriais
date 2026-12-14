@@ -1,66 +1,97 @@
 <div class="dashboard-shell">
   <header class="portal-hero">
     <div class="hero-copy">
-      <h1>Suas aulas</h1>
-
-      <nav class="portal-shortcuts" aria-label="Acesso rápido ao portal">
-        @for (sequence of sequences; track sequence.id) {
-          <a
-            class="portal-shortcut"
-            routerLink="/tutoriais"
-            [queryParams]="{ disciplina: sequence.discipline, sequencia: sequence.id }"
-          >
-            <i class="fas fa-list-ol" aria-hidden="true"></i>
-            <strong>{{ sequence.title }}</strong>
-          </a>
-        }
-        <a class="portal-shortcut materials" routerLink="/materiais">
-          <i class="fas fa-folder-open" aria-hidden="true"></i>
-          <strong>Materiais</strong>
-        </a>
-        <a class="portal-shortcut" routerLink="/tutoriais" [queryParams]="{ tipo: 'atividade' }">
-          <i class="fas fa-pen-to-square" aria-hidden="true"></i>
-          <strong>Atividades</strong>
-        </a>
-      </nav>
+      <span class="eyebrow">Seu espaço de revisão e consulta</span>
+      <h1>Arquitetura de Software</h1>
+      <p class="hero-description">
+        Reúna suas revisões em um só lugar. Aqui você encontra os materiais utilizados em sala, os
+        slides e as orientações dos trabalhos para consultar com facilidade e retomar o conteúdo
+        sempre que precisar.
+      </p>
+      <p class="hero-description">
+        Em Arquitetura de Software, estudamos como organizar sistemas, distribuir responsabilidades
+        e avaliar escolhas arquiteturais, dos fundamentos aos microsserviços e à comunicação por
+        eventos.
+      </p>
+      <a class="primary-link" routerLink="/materiais">
+        Consultar os materiais
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
     </div>
-
-    <nav class="discipline-access" aria-label="Acesso às disciplinas">
-      <span>Disciplinas</span>
-      @for (discipline of disciplines; track discipline.title) {
-        <a
-          routerLink="/tutoriais"
-          [queryParams]="{ disciplina: discipline.title, tipo: 'tutorial' }"
-        >
-          <i [class]="discipline.icon" aria-hidden="true"></i>
-          <span
-            ><strong>{{ discipline.title }}</strong>
-            @if (!discipline.active) {
-              <small>Em breve</small>
-            }
-          </span>
-          <i class="fas fa-chevron-right" aria-hidden="true"></i>
-        </a>
-      }
-    </nav>
+    <aside class="portal-guide" aria-labelledby="portal-guide-title">
+      <h2 id="portal-guide-title">O que você encontra aqui</h2>
+      <ul>
+        <li>
+          <i class="fas fa-book-open" aria-hidden="true"></i>
+          <div>
+            <strong>Revise os materiais</strong>
+            <p>Retome os conceitos no portal e acesse os slides utilizados em sala.</p>
+          </div>
+        </li>
+        <li>
+          <i class="fas fa-pen-to-square" aria-hidden="true"></i>
+          <div>
+            <strong>Encontre os trabalhos</strong>
+            <p>Consulte as orientações e as etapas das atividades em um só lugar.</p>
+          </div>
+        </li>
+        <li>
+          <i class="fas fa-laptop-code" aria-hidden="true"></i>
+          <div>
+            <strong>Consulte os tutoriais</strong>
+            <p>Encontre o passo a passo de apoio quando precisar durante os trabalhos.</p>
+          </div>
+        </li>
+      </ul>
+    </aside>
   </header>
 
-  <section class="featured-section">
+  <section class="materials-section" id="materiais-da-disciplina" aria-labelledby="materials-title">
     <div class="section-heading">
-      <h2>Em destaque</h2>
-      <a
-        routerLink="/tutoriais"
-        [queryParams]="{ disciplina: 'Arquitetura de Software', tipo: 'tutorial' }"
-        >Ver todos</a
-      >
+      <div>
+        <span class="eyebrow">{{ materials.length }} materiais utilizados</span>
+        <h2 id="materials-title">Materiais para revisão</h2>
+        <p>
+          Acesse o conteúdo de estudo ou abra os slides para relembrar o que foi apresentado em
+          sala.
+        </p>
+      </div>
+      <a routerLink="/materiais"
+        >Ver todos os materiais <i class="fas fa-arrow-right" aria-hidden="true"></i
+      ></a>
     </div>
-    <div class="featured-grid">
-      @for (entry of featured; track entry.slug) {
-        <a class="featured-card" [routerLink]="['/tutoriais', entry.slug]">
-          <div class="card-icon"><i [class]="entry.icon" aria-hidden="true"></i></div>
-          <h3>{{ entry.title }}</h3>
-          <span>Começar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-        </a>
+    <div class="materials-grid">
+      @for (entry of materials; track entry.slug) {
+        <article class="lesson-card">
+          <div class="card-meta">
+            <i [class]="entry.icon" aria-hidden="true"></i>
+            <span>{{ entry.readingMinutes }} min de leitura</span>
+          </div>
+          <h3>
+            <a [routerLink]="['/materiais', entry.slug]">{{ entry.title }}</a>
+          </h3>
+          <p>{{ entry.description }}</p>
+          <footer>
+            <a
+              class="study-link"
+              [routerLink]="['/materiais', entry.slug]"
+              [attr.aria-label]="'Estudar no portal: ' + entry.title"
+            >
+              Estudar no portal <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            @if (entry.externalUrl) {
+              <a
+                class="slides-link"
+                [href]="entry.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Abrir slides: ' + entry.title + ' (nova aba)'"
+              >
+                Abrir slides <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            }
+          </footer>
+        </article>
       }
     </div>
   </section>

@@ -13,7 +13,7 @@ provider: "Canva · Lucas Martins"
 tags: ["layered", "mvc", "mvvm", "cqrs", "trade-offs"]
 icon: "fas fa-display"
 readingMinutes: 22
-updatedAt: "2026-08-09"
+updatedAt: "2026-12-09"
 order: 111
 ---
 
@@ -24,6 +24,8 @@ Padrões arquiteturais organizam a estrutura macro de um sistema. Eles são dife
 > Um padrão não é uma receita obrigatória. Ele é um vocabulário compartilhado para explicar uma organização, seus benefícios e seus custos.
 
 ## Critérios para escolher um padrão
+
+Ao final desta aula, você deve conseguir reconhecer Layered, MVC, MVVM e CQRS, explicar o problema que cada um aborda e justificar uma escolha pelas necessidades do sistema.
 
 Antes de escolher, pergunte:
 
@@ -84,6 +86,8 @@ O Model-View-Controller separa entrada, lógica e apresentação:
 
 O principal alerta é a **Controller obesa**: quando regras de negócio vazam para a entrada, testes ficam difíceis e as responsabilidades se confundem.
 
+**Exemplo didático:** ao receber uma compra, a Controller transforma os dados HTTP em uma chamada da aplicação. O cálculo do desconto pertence ao negócio. Assim, outra interface pode executar a mesma compra sem copiar o cálculo. MVC não impede interfaces em tempo real; a estratégia de atualização depende das tecnologias e do desenho adotados.
+
 ## MVVM
 
 O Model-View-ViewModel é comum em interfaces reativas:
@@ -93,6 +97,8 @@ O Model-View-ViewModel é comum em interfaces reativas:
 - a **ViewModel** transforma o Model em estado consumível pela View.
 
 O *data binding* reduz código manual de sincronização, mas pode tornar o fluxo difícil de rastrear e gerar ciclos de atualização quando mal utilizado.
+
+**Exemplo didático:** em uma tela de produtos, a ViewModel mantém o filtro digitado, os resultados e o estado de carregamento. A View apresenta esses estados. MVVM não obriga binding bidirecional: a atualização pode ocorrer em uma direção, com eventos explícitos para alterações do usuário.
 
 ## CQRS
 
@@ -107,7 +113,7 @@ Command Query Responsibility Segregation separa os caminhos de escrita e leitura
   </div>
 </figure>
 
-O ganho de escala vem acompanhado de **consistência eventual**: o dado escrito pode levar algum tempo para aparecer no modelo de leitura.
+A separação não exige bancos distintos. Modelos de leitura e escrita podem compartilhar o mesmo banco. Quando projeções são atualizadas de forma assíncrona, surge a possibilidade de **consistência eventual**: o dado escrito pode demorar a aparecer na leitura. Veja a distinção na [documentação de CQRS da Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs).
 
 ## Comparação rápida
 
@@ -124,6 +130,18 @@ Uma plataforma de streaming precisa exibir o catálogo com latência muito baixa
 
 Isso não torna CQRS automaticamente correto. A decisão depende do volume, da tolerância à defasagem e da capacidade operacional da equipe.
 
+### Exemplo didático: do cadastro à consulta
+
+O comando `CadastrarFilme` valida informações e registra o título. Uma consulta `ListarFilmesPorCategoria` retorna apenas os dados necessários à tela, como nome, capa e classificação. Ela não precisa carregar todos os detalhes usados no cadastro.
+
+Se a listagem vier de uma projeção assíncrona, o cadastro pode ter terminado enquanto a projeção ainda está sendo atualizada. Nesse intervalo, a interface pode informar que o título está em processamento. A equipe precisa monitorar falhas nessa atualização e definir como reprocessá-la.
+
+O resultado não é uma promessa de desempenho multiplicado por um número fixo. Ganhos dependem das consultas, do volume e da implementação e precisam ser medidos.
+
+### Padrões podem coexistir
+
+Uma aplicação pode organizar o backend em camadas, usar MVC na interface HTTP, MVVM em uma tela e CQRS em uma parte com consultas complexas. Eles tratam aspectos e escalas diferentes. A escolha deve explicar onde cada padrão se aplica, em vez de dar um único rótulo para todo o sistema.
+
 ## Verifique seu entendimento
 
 1. Por que usar cinco camadas em um CRUD simples pode ser desperdício?
@@ -131,6 +149,8 @@ Isso não torna CQRS automaticamente correto. A decisão depende do volume, da t
 3. Em que situação o data binding do MVVM se transforma em risco?
 4. Qual padrão sua equipe consegue operar sem aumentar o tempo de entrega?
 
+**Roteiro de resposta:** identifique primeiro a necessidade. Um CRUD com pouco tráfego pode ser atendido por uma organização simples em camadas. CQRS passa a fazer sentido quando separar modelos resolve uma dificuldade concreta de leitura e escrita, considerando o custo de manter essa separação.
+
 ## Próximo passo
 
-A próxima aula aproxima os padrões do código, definindo responsabilidades para Controllers, DTOs, Services, objetos de negócio, Repositories e Entities.
+Continue na [Aula 03 — Padrões, sufixos e responsabilidades](/materiais/aula-03-padroes-sufixos-responsabilidades), aproximando os padrões do código.

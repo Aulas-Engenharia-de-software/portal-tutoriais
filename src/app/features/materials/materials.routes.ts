@@ -11,6 +11,7 @@ export const MATERIALS_ROUTES: Routes = [
   { path: 'consumer-sqs', redirectTo: '/tutoriais/consumer-sqs' },
   { path: 'env-vars', redirectTo: '/tutoriais/consumer-sqs', pathMatch: 'full' },
   { path: 'dlq', redirectTo: '/tutoriais/dlq' },
+  { path: 'git-github-guia-repositorios', redirectTo: 'git-conceitos', pathMatch: 'full' },
   {
     path: ':slug',
     loadComponent: () =>

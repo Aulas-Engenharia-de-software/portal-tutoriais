@@ -1,5 +1,11 @@
 <div class="sidebar-shell">
-  <a routerLink="/dashboard" (click)="navigation.emit()" class="brand-link">
+  <a
+    routerLink="/dashboard"
+    (click)="navigation.emit()"
+    class="brand-link"
+    aria-label="Portal de Aulas — Início"
+    title="Portal de Aulas"
+  >
     <span class="brand-mark">LM</span>
     <strong>Portal de Aulas</strong>
   </a>
@@ -8,8 +14,11 @@
     <a
       routerLink="/dashboard"
       routerLinkActive="active"
+      ariaCurrentWhenActive="page"
       (click)="navigation.emit()"
       class="nav-link"
+      aria-label="Início"
+      title="Início"
     >
       <i class="fas fa-house" aria-hidden="true"></i><span>Início</span>
     </a>
@@ -21,9 +30,11 @@
           <button
             type="button"
             class="discipline-toggle"
+            [attr.aria-label]="discipline.title"
+            [attr.title]="discipline.title"
             (click)="toggleDiscipline(discipline.id)"
             [class.open]="isOpen(discipline.id)"
-            [attr.aria-expanded]="isOpen(discipline.id)"
+            [attr.aria-expanded]="isRailExpanded() && isOpen(discipline.id)"
             [attr.aria-controls]="discipline.id + '-menu'"
           >
             <span
@@ -35,38 +46,67 @@
 
           <div
             class="submenu-panel"
-            [class.open]="isOpen(discipline.id)"
+            [class.open]="isRailExpanded() && isOpen(discipline.id)"
             [id]="discipline.id + '-menu'"
           >
             <div class="discipline-links">
-              @for (sequence of sequences; track sequence.id) {
-                @if (sequence.discipline === discipline.title) {
-                  <a
-                    class="sequence-link"
-                    routerLink="/tutoriais"
-                    [queryParams]="{ disciplina: discipline.title, sequencia: sequence.id }"
-                    (click)="navigation.emit()"
-                  >
-                    <i class="fas fa-list-ol" aria-hidden="true"></i
-                    ><span>{{ sequence.title }}</span>
-                  </a>
+              @if (discipline.navigationMode === 'topics') {
+                <ul class="content-links topic-links">
+                  @for (item of discipline.topics; track item.id) {
+                    <li>
+                      <a
+                        [routerLink]="item.route"
+                        routerLinkActive="active"
+                        ariaCurrentWhenActive="page"
+                        (click)="navigation.emit()"
+                        >{{ item.title }}</a
+                      >
+                    </li>
+                  }
+                </ul>
+              } @else {
+                @for (section of discipline.sections; track section.id) {
+                  @let sectionId = discipline.id + '-' + section.id;
+                  <div class="content-section" [attr.data-section]="section.id">
+                    <button
+                      type="button"
+                      class="section-toggle"
+                      (click)="toggleSection(sectionId)"
+                      [class.open]="isSectionOpen(sectionId)"
+                      [attr.aria-expanded]="isSectionOpen(sectionId)"
+                      [attr.aria-controls]="sectionId + '-menu'"
+                    >
+                      <span
+                        ><i [class]="section.icon" aria-hidden="true"></i>{{ section.title }}</span
+                      >
+                      <i class="fas fa-chevron-down chevron" aria-hidden="true"></i>
+                    </button>
+                    <div
+                      class="submenu-panel"
+                      [class.open]="isSectionOpen(sectionId)"
+                      [id]="sectionId + '-menu'"
+                    >
+                      <ul class="content-links">
+                        @for (item of section.items; track item.id) {
+                          <li>
+                            <a
+                              [routerLink]="item.route"
+                              [queryParams]="item.queryParams"
+                              routerLinkActive="active"
+                              [routerLinkActiveOptions]="{ exact: true }"
+                              ariaCurrentWhenActive="page"
+                              (click)="navigation.emit()"
+                              >{{ item.title }}</a
+                            >
+                          </li>
+                        } @empty {
+                          <li class="empty-section">Nenhum conteúdo disponível.</li>
+                        }
+                      </ul>
+                    </div>
+                  </div>
                 }
               }
-              <a
-                class="materials-link"
-                [routerLink]="['/materiais']"
-                [queryParams]="{ disciplina: discipline.title }"
-                (click)="navigation.emit()"
-              >
-                <i class="fas fa-folder-open" aria-hidden="true"></i><span>Materiais</span>
-              </a>
-              <a
-                routerLink="/tutoriais"
-                [queryParams]="{ disciplina: discipline.title, tipo: 'atividade' }"
-                (click)="navigation.emit()"
-              >
-                <i class="fas fa-pen-to-square" aria-hidden="true"></i><span>Atividades</span>
-              </a>
             </div>
           </div>
         </section>

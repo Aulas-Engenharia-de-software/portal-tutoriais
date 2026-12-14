@@ -13,7 +13,7 @@ provider: "Canva · Lucas Martins"
 tags: ["microsserviços", "monólito", "sistemas distribuídos", "resiliência", "escalabilidade"]
 icon: "fas fa-display"
 readingMinutes: 21
-updatedAt: "2026-08-09"
+updatedAt: "2026-12-09"
 order: 114
 ---
 
@@ -22,6 +22,8 @@ order: 114
 Microsserviços ampliam a separação de responsabilidades para processos e implantações independentes. O objetivo não é produzir serviços pequenos: é criar **limites de domínio autônomos** que possam evoluir e operar de maneira coordenada.
 
 ## Ponto de partida: o monólito
+
+Ao final desta aula, você deve conseguir diferenciar modularidade e distribuição, identificar limites de serviço pelo negócio e avaliar benefícios e custos da implantação independente.
 
 Um monólito reúne módulos em uma unidade de implantação. Isso pode ser simples, rápido e correto durante grande parte da vida de um produto.
 
@@ -76,6 +78,8 @@ Equipe, código, deploy e dados precisam de autonomia suficiente para que uma mu
 
 Chamadas de rede falham. Serviços precisam de timeout, retry consciente, circuit breaker, idempotência e fluxos de recuperação.
 
+Esses mecanismos têm funções diferentes. O timeout limita a espera; um circuit breaker evita insistir em chamadas a uma dependência que está falhando. Uma saga coordena etapas com transações locais e ações compensatórias quando necessário. Ela não equivale a um rollback instantâneo de todo o sistema.
+
 ### Observabilidade
 
 Logs, métricas e rastreamento distribuído são essenciais porque uma operação atravessa diferentes processos.
@@ -124,7 +128,23 @@ Uma rede de cinemas cai durante pré-vendas, o banco trava e confirmações demo
   </div>
 </figure>
 
-## Quando não usar
+## Falhas parciais e recuperação
+
+### Exemplo didático: a cobrança aconteceu, mas a resposta não chegou
+
+O serviço de reservas solicita o pagamento. O provedor confirma a cobrança, mas a conexão cai antes de entregar a resposta. Para reservas, o resultado é desconhecido. Um timeout não prova que o pagamento falhou.
+
+Repetir a cobrança sem proteção pode cobrar o cliente novamente. O fluxo precisa reconhecer a mesma operação, consultar seu estado ou usar uma chave idempotente aceita pelo provedor. Essa chave deve ser reutilizada nas tentativas da mesma cobrança, não recriada a cada retry.
+
+Se a compra não puder ser concluída, uma ação de compensação pode solicitar o estorno. Essa ação também pode falhar e precisar de acompanhamento. Por isso, logs correlacionados e estados explícitos como “pagamento em confirmação” são parte do desenho do sistema.
+
+### Como investigar o CineCloud
+
+Antes de separar serviços, meça onde ocorre a saturação: consultas ao catálogo, concorrência na reserva, chamadas ao pagamento ou envio de notificações. Um problema de consulta pode exigir índices e redução de trabalho, não uma nova implantação.
+
+Se houver necessidade comprovada de escala independente, descreva o contrato da parte extraída, quem é dono dos dados e como os demais componentes reagirão à sua indisponibilidade. Mover todas as chamadas para a rede mantendo acesso direto às tabelas de outros serviços preserva forte acoplamento.
+
+## Quando manter um monólito modular
 
 Evite começar com microsserviços quando o domínio ainda é desconhecido, a equipe é pequena, o volume não justifica distribuição ou a organização não possui automação e observabilidade maduras. Um monólito modular pode preservar limites com custo menor.
 
@@ -135,6 +155,11 @@ Evite começar com microsserviços quando o domínio ainda é desconhecido, a eq
 3. Qual falha de rede seu fluxo precisa suportar?
 4. Quais partes realmente precisam escalar separadamente?
 
+5. Um timeout permite afirmar que não houve cobrança? Como você investigaria o resultado?
+6. Qual compensação seria necessária se o pagamento fosse aprovado e a reserva não pudesse ser confirmada?
+
+**Roteiro de resposta:** trate o resultado desconhecido explicitamente e preserve a identidade da operação nas novas tentativas. Justifique a separação por escala, autonomia ou isolamento de falhas observados. Um limite de domínio claro é útil tanto em um monólito modular quanto em microsserviços.
+
 ## Próximo passo
 
-A próxima aula explora comunicação assíncrona e arquitetura orientada a eventos, uma abordagem importante para reduzir acoplamento temporal entre serviços.
+Continue na [Aula 06 — Arquitetura orientada a eventos](/materiais/aula-06-arquitetura-orientada-eventos), explorando comunicação assíncrona e seus custos.

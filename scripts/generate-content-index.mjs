@@ -7,7 +7,7 @@ const contentRoot = join(projectRoot, 'src', 'assets', 'conteudos');
 const outputPath = join(projectRoot, 'src', 'app', 'core', 'content', 'generated-content-index.ts');
 const requiredFields = ['title', 'description', 'course', 'discipline', 'module', 'category', 'type'];
 const allowedTypes = new Set(['tutorial', 'atividade', 'material']);
-const allowedResourceTypes = new Set(['slides', 'site', 'pdf', 'livro', 'repositorio']);
+const allowedResourceTypes = new Set(['slides', 'guia', 'site', 'pdf', 'livro', 'repositorio']);
 
 function parseValue(rawValue) {
   const value = rawValue.trim();

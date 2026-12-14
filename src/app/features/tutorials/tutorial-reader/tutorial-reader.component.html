@@ -17,7 +17,10 @@
   </div>
 } @else if (documentData; as content) {
   <div class="reader-shell">
-    <a class="page-back" [routerLink]="backRoute"
+    <a
+      class="page-back"
+      [routerLink]="backRoute"
+      [queryParams]="{ disciplina: content.entry.discipline }"
       ><i class="fas fa-arrow-left" aria-hidden="true"></i>{{ backLabel }}</a
     >
 
@@ -100,9 +103,11 @@
               rel="noopener noreferrer"
             >
               <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              Abrir material original{{
-                content.entry.provider ? ' · ' + content.entry.provider : ''
-              }}
+              {{
+                content.entry.resourceType === 'slides'
+                  ? 'Abrir slides da aula'
+                  : 'Abrir material original'
+              }}{{ content.entry.provider ? ' · ' + content.entry.provider : '' }}
             </a>
           }
         </header>

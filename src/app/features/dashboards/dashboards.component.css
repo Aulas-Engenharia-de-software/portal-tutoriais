@@ -8,183 +8,216 @@
 }
 .portal-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 1fr);
-  align-items: start;
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border-radius: 1.25rem;
   background: var(--surface);
 }
-.hero-copy h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+.eyebrow {
+  display: block;
+  color: var(--primary);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.portal-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.75rem;
+.hero-copy h1 {
+  margin: 0.85rem 0 1.25rem;
+  color: var(--text);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
 }
-.portal-shortcut {
-  display: flex;
+.hero-description {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.primary-link {
+  display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 2.9rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 0.75rem;
-  color: var(--primary-dark);
-  background: var(--accent-soft);
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.65rem;
+  background: var(--primary-dark);
+  color: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.18s;
 }
-.portal-shortcut:hover {
-  background: #e5d7c9;
+.primary-link:hover {
+  background: var(--primary);
 }
-.portal-shortcut i {
-  font-size: 0.875rem;
+.portal-guide {
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
 }
-.portal-shortcut strong {
-  font-size: 0.875rem;
-  font-weight: 550;
+.portal-guide h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
-.discipline-access {
+.portal-guide ul {
   display: grid;
-  gap: 0.2rem;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.discipline-access > span {
-  margin: 0.1rem 0.7rem 0.5rem;
+.portal-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.portal-guide li > i {
+  color: var(--primary);
+  width: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+.portal-guide strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.portal-guide p {
+  margin: 0.3rem 0 0;
   color: var(--text-muted);
   font-size: 0.8125rem;
+  line-height: 1.65;
 }
-.discipline-access > a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem;
-  border-radius: 0.65rem;
-  color: var(--text);
-  text-decoration: none;
-}
-.discipline-access > a:hover {
-  background: var(--surface-muted);
-}
-.discipline-access > a > i:first-child {
-  width: 1.1rem;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  text-align: center;
-}
-.discipline-access > a > i:last-child {
-  color: var(--text-muted);
-  font-size: 0.6rem;
-}
-.discipline-access strong,
-.discipline-access small {
-  display: block;
-}
-.discipline-access strong {
-  font-size: 0.875rem;
-  font-weight: 550;
-  line-height: 1.5;
-}
-.discipline-access small {
-  margin-top: 0.15rem;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-.featured-section {
+.materials-section {
   margin-top: 2.75rem;
+  scroll-margin-top: 1.5rem;
 }
 .section-heading {
   display: flex;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 .section-heading h2 {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.25rem;
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+}
+.section-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 .section-heading > a {
+  flex-shrink: 0;
   padding: 0.5rem 0;
-  color: var(--primary);
-  font-size: 0.875rem;
-  font-weight: 500;
+  color: var(--primary-dark);
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 .section-heading > a:hover {
   text-decoration: underline;
 }
-.featured-grid {
+.section-heading > a i {
+  margin-left: 0.4rem;
+}
+.materials-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
-.featured-card {
+.lesson-card {
   display: flex;
   flex-direction: column;
-  min-height: 12rem;
   padding: 1.5rem;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  color: inherit;
   background: var(--surface);
-  text-decoration: none;
-  transition: background-color 0.18s;
 }
-.featured-card:hover {
-  background: var(--surface-muted);
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
 }
-.card-icon {
+.card-meta i {
   color: var(--primary);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
-.featured-card h3 {
-  margin: 1rem 0;
-  color: var(--text);
+.lesson-card h3 {
+  margin: 1.25rem 0 0.75rem;
   font-size: 1rem;
-  font-weight: 550;
-  line-height: 1.55;
+  font-weight: 600;
+  line-height: 1.5;
 }
-.featured-card > span {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  color: var(--primary);
+.lesson-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.lesson-card h3 a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+.lesson-card > p {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
   font-size: 0.8125rem;
-  font-weight: 500;
+  line-height: 1.7;
 }
-.featured-card > span i {
-  margin-left: 0.35rem;
-  font-size: 0.7rem;
+.lesson-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 1100px) {
+.lesson-card footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.lesson-card footer a:hover {
+  text-decoration: underline;
+}
+.study-link {
+  font-weight: 600;
+}
+@media (max-width: 1200px) {
   .portal-hero {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .discipline-access {
-    max-width: 30rem;
+  .portal-guide {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
-  .featured-grid {
-    grid-template-columns: 1fr;
+  .materials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .featured-card {
-    min-height: auto;
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 }
-@media (max-width: 480px) {
-  .portal-shortcuts {
-    flex-direction: column;
+@media (max-width: 640px) {
+  .materials-grid {
+    grid-template-columns: 1fr;
   }
-  .portal-shortcut {
-    padding: 0.85rem 1rem;
+  .lesson-card {
+    padding: 1.25rem;
   }
 }

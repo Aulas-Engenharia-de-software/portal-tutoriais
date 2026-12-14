@@ -97,7 +97,7 @@ step: 1
 
 Use o mesmo `sequence` (um slug único no portal), `sequenceTitle`, `course` e `discipline` em todas as etapas. Numere `step` de 1 até o total de etapas, sem lacunas nem duplicações. `type` pode ser `tutorial` ou `atividade`; `order` continua controlando a ordem geral do catálogo e das seções, enquanto `step` determina a ordem dentro da sequência. Os campos são opcionais para conteúdos independentes.
 
-O catálogo agrupa os conteúdos por sequência, o menu da disciplina cria o acesso direto a cada trabalho e o leitor mostra a etapa atual e os links anterior/próximo a partir desses metadados. O menu e os atalhos da página inicial exibem os trabalhos pelo nome, sem uma aba genérica de Tutoriais; novos trabalhos aparecem junto aos existentes automaticamente. Não é necessário criar um componente ou uma rota por trabalho. Uma seção pode ser acessada por `/tutoriais?sequencia=identificador-do-trabalho`.
+O catálogo agrupa os conteúdos por sequência e o leitor mostra a etapa atual e os links anterior/próximo a partir desses metadados. O menu lateral exibe Arquitetura de Software e Git e GitHub. Arquitetura de Software mantém três submenus inicialmente recolhidos: **Materiais** lista os slides e guias da disciplina; **Atividades** reúne os trabalhos por sequência e as atividades independentes; **Tutoriais** lista os tutoriais independentes. Clicar no nome do submenu abre ou fecha sua lista; clicar em um conteúdo abre a página correspondente. Novos conteúdos aparecem automaticamente a partir do catálogo, sem criar um componente ou uma rota por trabalho. Uma sequência pode ser acessada por `/tutoriais?sequencia=identificador-do-trabalho`.
 
 Cada etapa deve conter objetivo, pré-requisitos, instruções, verificação de conclusão e link Markdown para o próximo tutorial. O gerador valida os metadados; `npm run content:check` também verifica os links canônicos entre tutoriais, as imagens usadas e a sintaxe dos blocos JSON. Imagens pendentes ficam comentadas até que o arquivo esteja disponível.
 
@@ -126,7 +126,15 @@ order: 100
 # Introdução à Arquitetura Orientada a Eventos
 ```
 
-Valores aceitos em `resourceType`: `slides`, `site`, `pdf`, `livro` e `repositorio`. O campo `externalUrl` pode apontar para um arquivo em `public`, um site ou um repositório externo.
+Valores aceitos em `resourceType`: `slides`, `guia`, `site`, `pdf`, `livro` e `repositorio`. O campo opcional `externalUrl` pode apontar para um arquivo em `public`, um site ou um repositório externo. Use `guia` para materiais escritos para leitura no próprio portal.
+
+### Versões de estudo das aulas
+
+O menu **Arquitetura de Software → Materiais** apresenta seis aulas ordenadas pelo campo `order`. Cada cartão oferece **Estudar no portal**, que abre `/materiais/:slug`, e **Abrir slides**, que abre `externalUrl` em outra aba. A página inicial apresenta a disciplina, explica os recursos do portal e oferece os mesmos seis materiais em cards. Os materiais publicados podem usar `resourceType: slides` ou `resourceType: guia`. Guias são lidos no portal e não exigem `externalUrl`. A página inicial mantém os seis materiais de Arquitetura de Software; o menu e a coleção também oferecem os dois guias de Git e GitHub: Conceitos e Uso na prática. Nessa disciplina, `navigationMode: topics` mostra os materiais diretamente sob o menu pai, na ordem do catálogo, sem categorias intermediárias. O endereço antigo `/materiais/git-github-guia-repositorios` redireciona para `/materiais/git-conceitos`. As referências complementares permanecem nos arquivos, fora dessas listagens.
+
+As aulas estão em `src/assets/conteudos/engenharia-de-software/arquitetura-de-software`, nas pastas de cada módulo. Cada arquivo mantém os metadados e o texto de estudo juntos: objetivos, conceitos explicados, exemplos didáticos, perguntas de revisão e links para a próxima aula ou prática. O leitor cria o sumário a partir dos títulos e mantém o acesso aos slides no topo.
+
+Para atualizar uma aula, revise o Markdown e o link do Canva, ajuste `updatedAt` e a estimativa de leitura e execute `npm run content:check`. O índice é gerado automaticamente; não o edite à mão. O validador também verifica os links entre páginas `/materiais/:slug`.
 
 ## Arquitetura
 
@@ -140,7 +148,7 @@ src/app/features/tutorials/
 src/app/features/materials/          acervo de slides, sites, PDFs, livros e repositórios
 ```
 
-Tutoriais seguem o formato `/tutoriais/:slug`. O acervo complementar está em `/materiais`. Os endereços antigos `/tutoriais/aws-eda` e `/tutoriais/env-vars` redirecionam, respectivamente, para `criando-iam` e `consumer-sqs`; não existem cópias antigas no catálogo. Os endereços legados em `/materiais/aws-eda`, `/materiais/env-vars`, `/materiais/consumer-sqs` e `/materiais/dlq` também continuam funcionando por redirecionamento.
+Tutoriais seguem o formato `/tutoriais/:slug`. A coleção das aulas está em `/materiais`. Os endereços antigos `/tutoriais/aws-eda` e `/tutoriais/env-vars` redirecionam, respectivamente, para `criando-iam` e `consumer-sqs`; não existem cópias antigas no catálogo. Os endereços legados em `/materiais/aws-eda`, `/materiais/env-vars`, `/materiais/consumer-sqs` e `/materiais/dlq` também continuam funcionando por redirecionamento.
 
 ## Validação
 
@@ -151,3 +159,10 @@ npm test -- --watch=false
 ```
 
 O gerador interrompe o processo se encontrar frontmatter obrigatório ausente, `slug` duplicado ou sequência inconsistente. Isso evita publicar links ambíguos, etapas fora de ordem ou conteúdos invisíveis na biblioteca.
+
+### Ilustrações de Git e GitHub
+
+Os guias `git-conceitos.md` e `git-uso-pratico.md` usam oito imagens SVG locais em `public/images/git-github`: quatro diagramas conceituais e quatro simulações didáticas da interface do GitHub. As telas têm dados fictícios e são identificadas como exemplos no texto dos guias; não são capturas de uma conta real. As imagens incluem descrições acessíveis e podem ser ampliadas no leitor.
+
+Para regenerar os arquivos editáveis, execute `node scripts/generate-git-illustrations.mjs`. Depois de alterar os materiais, execute `node scripts/generate-content-index.mjs` e `node scripts/check-content.mjs`.
+Em telas com mouse, a barra lateral fica recolhida em uma faixa de ícones e se expande ao passar o ponteiro ou navegar por teclado. A expansão sobrepõe a página sem alterar a largura da leitura. As disciplinas começam fechadas e são abertas por clique. No celular e em telas sem hover, a navegação mantém a largura completa e o botão de abertura existente.

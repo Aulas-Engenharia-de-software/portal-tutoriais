@@ -13,7 +13,7 @@ provider: "Canva · Lucas Martins"
 tags: ["n-layer", "clean architecture", "hexagonal", "onion", "ports and adapters"]
 icon: "fas fa-display"
 readingMinutes: 22
-updatedAt: "2026-08-09"
+updatedAt: "2026-12-09"
 order: 113
 ---
 
@@ -22,6 +22,8 @@ order: 113
 Arquiteturas em camadas ajudam a organizar responsabilidades, mas podem fazer o núcleo do sistema depender de detalhes que mudam com frequência. Clean, Onion e Hexagonal invertem essa relação: **o domínio passa a ocupar o centro e a tecnologia fica na borda**.
 
 ## O limite do N-Layer tradicional
+
+Ao final desta aula, você deve conseguir distinguir execução e dependência de código, identificar portas e adaptadores e explicar como testar um caso de uso sem infraestrutura real.
 
 Em um fluxo comum, Controller conhece Service, Service conhece Repository e Repository conhece o banco. Embora simples, essa direção pode transformar banco e framework na fundação da aplicação.
 
@@ -105,7 +107,42 @@ A arquitetura Ports & Adapters enxerga a aplicação como um núcleo que se comu
 
 O caso de uso precisa salvar um pedido. Em vez de importar diretamente um framework de banco, ele depende de `PedidoRepository`, uma interface definida perto da aplicação. Um adaptador externo implementa essa interface com JPA, DynamoDB ou outra tecnologia.
 
-Assim, trocar o mecanismo de persistência não exige reescrever a regra de negócio.
+Se o contrato continuar atendendo às necessidades do caso de uso, a troca da persistência pode ficar localizada no adaptador. A mudança ainda exige validar mapeamentos, garantias transacionais e comportamento; uma interface não torna qualquer tecnologia equivalente a outra.
+
+### Exemplo didático: execução e dependência
+
+Considere estes trechos simplificados, que ilustram apenas a fronteira de persistência:
+
+```java
+// Contrato definido no núcleo da aplicação
+public interface PedidoRepository {
+    void salvar(Pedido pedido);
+}
+
+// Caso de uso: não importa classes de banco ou de HTTP
+public final class CriarPedido {
+    private final PedidoRepository pedidos;
+
+    public CriarPedido(PedidoRepository pedidos) {
+        this.pedidos = pedidos;
+    }
+
+    public void executar(Pedido pedido) {
+        pedido.validarParaCriacao();
+        pedidos.salvar(pedido);
+    }
+}
+```
+
+Durante a execução, `CriarPedido` chama a implementação de persistência através do contrato. No código, porém, ele conhece somente `PedidoRepository`. O adaptador externo é quem precisa implementar essa interface. É essa direção das dependências que protege o núcleo.
+
+Um teste pode fornecer um Repository em memória e verificar se pedidos inválidos são rejeitados antes de salvar. Isso não substitui testes de integração do adaptador real: cada teste verifica uma fronteira diferente.
+
+### Entrada e saída não significam HTTP e resposta HTTP
+
+Uma porta de entrada permite acionar uma capacidade da aplicação. REST, CLI ou um consumidor de mensagens podem funcionar como adaptadores de entrada. Uma porta de saída representa algo de que a aplicação precisa, como persistência ou envio de mensagem. Ela não é simplesmente o retorno de uma requisição.
+
+O hexágono é uma metáfora para múltiplas conexões, não uma obrigação de criar seis portas. A camada de aplicação coordena casos de uso, enquanto o domínio mantém regras e invariantes. Ambos podem ficar protegidos de detalhes externos, com papéis distintos.
 
 ## O trade-off
 
@@ -124,6 +161,10 @@ Mais isolamento significa mais contratos, mapeamentos e decisões de fronteira. 
 3. Um Controller REST pertence ao núcleo? **Não.** Ele traduz HTTP para uma porta de entrada.
 4. Quando a complexidade adicional não se justifica?
 
+5. Por que a chamada ao banco pode ir para fora enquanto as dependências do código apontam para dentro?
+
+**Roteiro de resposta:** siga os imports e os contratos, além das chamadas em execução. A implementação concreta depende da interface do núcleo; o núcleo não importa a implementação. Uma alteração na representação SQL pode afetar o adaptador, enquanto uma nova regra de desconto deve ser tratada no domínio.
+
 ## Próximo passo
 
-Até aqui, toda a organização ainda pode existir dentro de uma única implantação. A próxima aula amplia a escala para o sistema e para o time por meio de microsserviços.
+Até aqui, toda a organização ainda pode existir dentro de uma única implantação. Continue na [Aula 05 — Microsserviços](/materiais/aula-05-microsservicos), ampliando a análise para processos e implantações independentes.

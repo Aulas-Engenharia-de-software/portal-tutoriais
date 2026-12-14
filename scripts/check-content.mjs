@@ -33,11 +33,13 @@ for (const entry of entries) {
         problems.push(`${entry.slug}: imagem ausente ${token.href}`);
       });
     }
-    if (token.type === 'link' && token.href.startsWith('/tutoriais/')) {
-      const slug = token.href.slice('/tutoriais/'.length).split('#')[0].split('?')[0];
+    if (token.type === 'link' && /^\/(tutoriais|materiais)\//.test(token.href)) {
+      const [, catalog, path] = token.href.split('/');
+      const slug = path.split('#')[0].split('?')[0];
       links.push(slug);
-      if (!bySlug.has(slug))
-        problems.push(`${entry.slug}: link de tutorial não canônico ou inexistente ${token.href}`);
+      const destination = bySlug.get(slug);
+      if (!destination || (catalog === 'materiais') !== (destination.type === 'material'))
+        problems.push(`${entry.slug}: link de conteúdo não canônico ou inexistente ${token.href}`);
     }
     if (token.type === 'code' && token.lang === 'json') {
       jsonCount++;
